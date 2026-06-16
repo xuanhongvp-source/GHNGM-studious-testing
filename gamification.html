@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiến Trường Giả Lập — Future Makers DNA Quest</title>
+    <meta name="description" content="Situational Judgment Test đánh giá DNA ứng viên Future Makers tại SCommerce">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:;">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Global Progress Bar -->
+    <div class="sjt-progress">
+        <div class="sjt-progress-fill" id="progress-fill"></div>
+    </div>
+    <span class="sjt-progress-text" id="progress-text"></span>
+
+    <!-- Global Timer (shared between modes) -->
+    <div class="sjt-timer" id="sjt-timer" style="position:fixed;top:16px;left:16px;z-index:201;display:none;">
+        <svg width="56" height="56" viewBox="0 0 80 80">
+            <circle class="timer-ring-bg" cx="40" cy="40" r="36"/>
+            <circle class="timer-ring-fill" id="timer-ring-fill" cx="40" cy="40" r="36"/>
+        </svg>
+        <span class="timer-text">45</span>
+    </div>
+
+    <!-- Confirm Button (shared) -->
+    <button class="btn btn-primary" id="btn-confirm">Xác Nhận ✓</button>
+
+    <div class="container" style="max-width:800px;margin:2rem auto;padding:0 1rem;">
+
+        <!-- ═══ SCREEN 1: INTRO ═══ -->
+        <div class="sjt-screen" id="sjt-intro">
+            <div class="glass-card sjt-intro-card">
+                <h1 class="text-gradient">Chiến Trường Giả Lập</h1>
+                <p class="subtitle">Situational Judgment Test — Bản Lĩnh Thủ Lĩnh SCommerce</p>
+
+                <div style="background:rgba(0,0,0,0.25);border-radius:14px;padding:1.5rem;margin-bottom:2rem;text-align:left;border-left:4px solid var(--primary);">
+                    <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7;margin:0;">
+                        📋 <strong style="color:var(--text-primary);">Briefing:</strong> Bạn vừa được điều động vào vị trí <strong style="color:var(--primary);">Management Trainee</strong> tại SCommerce.
+                        9 tình huống vận hành thực tế đang chờ bạn. <em>Không có đáp án đúng/sai tuyệt đối</em> — mỗi lựa chọn phản ánh phong cách lãnh đạo của riêng bạn.
+                    </p>
+                </div>
+
+                <div class="dna-badges">
+                    <div class="dna-badge">
+                        <div class="badge-icon">🔥</div>
+                        <h4 style="color:#FF4757;">Chất LÌ</h4>
+                        <small>Resilience</small>
+                    </div>
+                    <div class="dna-badge">
+                        <div class="badge-icon">🚀</div>
+                        <h4 style="color:#FFB800;">Bứt Phá</h4>
+                        <small>Breakthrough</small>
+                    </div>
+                    <div class="dna-badge">
+                        <div class="badge-icon">🧠</div>
+                        <h4 style="color:#00C9A7;">Học Hỏi</h4>
+                        <small>Learning Agility</small>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-start-mission" id="btn-start">Nhận Nhiệm Vụ →</button>
+            </div>
+        </div>
+
+        <!-- ═══ SCREEN 2: ROUND INTRO ═══ -->
+        <div class="sjt-screen" id="sjt-round-intro">
+            <div class="glass-card round-intro-card">
+                <div class="round-dots"></div>
+                <span class="round-icon">🔥</span>
+                <h2 class="round-name text-gradient">Round 1: Chữa Cháy</h2>
+                <p class="round-focus">Chất LÌ (Resilience)</p>
+                <span class="round-mode-badge">💬 Chat Mode</span>
+                <p class="round-desc">Mô tả round...</p>
+                <button class="btn btn-primary" id="btn-round-start" style="padding:0.9rem 2.5rem;font-size:1.05rem;">Bắt Đầu →</button>
+            </div>
+        </div>
+
+        <!-- ═══ SCREEN 3: CHAT MODE ═══ -->
+        <div class="sjt-screen" id="sjt-chat-mode">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <span style="font-size:1.5rem;">📱</span>
+                        <div class="chat-header-info">
+                            <span class="chat-header-title">SCommerce Workspace</span>
+                            <span class="chat-scenario-title">Tình huống...</span>
+                        </div>
+                    </div>
+                    <span class="chat-header-round">Round 1</span>
+                </div>
+                <div class="chat-body"></div>
+                <div class="chat-options"></div>
+            </div>
+        </div>
+
+        <!-- ═══ SCREEN 4: SWIPE MODE ═══ -->
+        <div class="sjt-screen" id="sjt-swipe-mode">
+            <div class="swipe-container">
+                <div class="swipe-header">
+                    <div class="swipe-header-left">
+                        <h2 class="swipe-header-title text-gradient">Tình huống</h2>
+                        <span class="swipe-header-round">Round 2</span>
+                    </div>
+                </div>
+                <div class="swipe-context">
+                    <p class="swipe-context-text">Bối cảnh tình huống...</p>
+                </div>
+                <div class="swipe-deck"></div>
+                <div class="swipe-indicators"></div>
+            </div>
+        </div>
+
+        <!-- ═══ SCREEN: Ý TƯỞNG CÁ NHÂN ═══ -->
+        <div class="sjt-screen" id="sjt-idea">
+            <div class="glass-card idea-card">
+                <div class="idea-icon">💡</div>
+                <h2 class="text-gradient">Một Ý Tưởng, Một Câu Chuyện</h2>
+                <p class="idea-prompt">
+                    Hãy chia sẻ 1 dự án cá nhân hoặc một ý tưởng mà bạn đang có cảm hứng thực hiện trong 1-2 câu.
+                </p>
+                <div class="idea-input-wrap">
+                    <textarea id="idea-input" class="idea-textarea" placeholder="Ví dụ: Tôi đang xây dựng một ứng dụng giúp shipper tối ưu lộ trình giao hàng bằng AI, giảm 30% thời gian di chuyển..." maxlength="500" rows="4"></textarea>
+                    <div class="idea-char-count"><span id="idea-char-current">0</span> / 500</div>
+                </div>
+                <button class="btn btn-primary idea-submit-btn" id="btn-idea-submit" disabled>Hoàn Thành & Xem Kết Quả →</button>
+                <p class="idea-note">
+                    Câu trả lời này sẽ được Ban Dự Án xem xét cùng kết quả Gamification của bạn.
+                </p>
+            </div>
+        </div>
+
+        <!-- ═══ SCREEN 5: RESULT ═══ -->
+        <div class="sjt-screen" id="sjt-result">
+            <div class="glass-card result-card">
+                <div style="font-size:4rem;margin-bottom:1rem;">🎖️</div>
+                <h1 class="text-gradient">Bản Đồ DNA Của Bạn</h1>
+                <p style="color:var(--text-secondary);margin-bottom:1rem;">Kết quả đánh giá Chiến Trường Giả Lập</p>
+
+                <div class="spider-chart-wrap">
+                    <canvas id="spider-canvas" width="360" height="360"></canvas>
+                </div>
+
+                <div class="dna-score-cards">
+                    <div class="dna-score-item">
+                        <div class="score-label" style="color:#FF4757;">🔥 LÌ</div>
+                        <div class="score-value" id="score-li" style="color:#FF4757;">0</div>
+                    </div>
+                    <div class="dna-score-item">
+                        <div class="score-label" style="color:#FFB800;">🚀 BỨT PHÁ</div>
+                        <div class="score-value" id="score-butpha" style="color:#FFB800;">0</div>
+                    </div>
+                    <div class="dna-score-item">
+                        <div class="score-label" style="color:#00C9A7;">🧠 HỌC HỎI</div>
+                        <div class="score-value" id="score-hoctap" style="color:#00C9A7;">0</div>
+                    </div>
+                </div>
+
+                <div id="auto-pass-badge" class="auto-pass-badge pending">📋 Đang chờ đánh giá</div>
+
+                <div style="margin-top:1rem;">
+                    <p style="color:var(--text-secondary);font-size:0.85rem;line-height:1.6;max-width:500px;margin:0 auto 1.5rem;">
+                        Ban Dự Án sẽ xem xét kết quả và thông báo qua Email trong <strong>3-5 ngày làm việc</strong>.
+                    </p>
+                    <button class="btn btn-primary" id="btn-back-portal" style="padding:0.9rem 2.5rem;">Quay về Candidate Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ MODE TRANSITION OVERLAY ═══ -->
+    <div class="sjt-screen" id="sjt-transition">
+        <span class="trans-icon">🚀</span>
+        <span class="trans-text">Chuyển sang: Phá Vỡ Giới Hạn</span>
+        <span class="trans-mode">🃏 Swipe Mode</span>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/sjt-engine.js"></script>
+</body>
+</html>

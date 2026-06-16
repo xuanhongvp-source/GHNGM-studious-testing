@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:;">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Future Makers - Admin Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>GHN</span> Future Makers
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Pipeline View</a>
+            <a href="candidate.html" target="_blank" rel="noopener noreferrer">Candidate View</a>
+            <button class="btn-logout" id="btn-logout">Đăng xuất</button>
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                AD
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard" style="display: block;">
+        <main class="main-content animate-fade-in" style="padding: 1rem 2rem;">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-gradient">Recruitment Pipeline</h1>
+                    <p style="color: var(--text-secondary)">Quản lý toàn bộ 5 vòng tuyển chọn của chương trình Future Makers</p>
+                </div>
+                <div>
+                    <button class="btn btn-outline" style="margin-right: 1rem;" id="btn-export">📥 Export Data</button>
+                    <button class="btn btn-primary" id="btn-upload">+ Upload CV Mới</button>
+                </div>
+            </div>
+            
+            <div class="metrics-grid mb-3" style="gap: 1rem;">
+                <div class="metric-card glass-card" style="padding: 1rem;">
+                    <h3>Tổng Ứng Viên</h3>
+                    <div class="value" id="metric-total" style="font-size: 1.5rem;">0</div>
+                </div>
+                <div class="metric-card glass-card" style="padding: 1rem;">
+                    <h3>Passed CV Screening</h3>
+                    <div class="value" id="metric-passed" style="font-size: 1.5rem; color: var(--accent);">0</div>
+                </div>
+                <div class="metric-card glass-card" style="padding: 1rem;">
+                    <h3>Game Results Received</h3>
+                    <div class="value" id="metric-game" style="font-size: 1.5rem; color: var(--warning);">0</div>
+                </div>
+            </div>
+
+            <div class="kanban-board">
+                <!-- Vòng 1: CV Screening -->
+                <div class="kanban-column" id="col-cv_screening">
+                    <div class="kanban-header">
+                        <h3 style="font-size: 1rem;">1. AI CV Screening</h3>
+                        <span class="badge badge-warning count">0</span>
+                    </div>
+                </div>
+                <!-- Vòng 2: Gamification -->
+                <div class="kanban-column" id="col-gamification">
+                    <div class="kanban-header" style="border-color: #3b82f6;">
+                        <h3 style="font-size: 1rem;">2. Gamification (DNA)</h3>
+                        <span class="badge count" style="background: rgba(59,130,246,0.2); color: #3b82f6;">0</span>
+                    </div>
+                </div>
+                <!-- Vòng 3: Initial Interview -->
+                <div class="kanban-column" id="col-initial_interview">
+                    <div class="kanban-header" style="border-color: var(--accent);">
+                        <h3 style="font-size: 1rem;">3. Initial Interview</h3>
+                        <span class="badge badge-success count">0</span>
+                    </div>
+                </div>
+                <!-- Vòng 4: Case Study -->
+                <div class="kanban-column" id="col-case_study">
+                    <div class="kanban-header" style="border-color: #a855f7;">
+                        <h3 style="font-size: 1rem;">4. Case Study</h3>
+                        <span class="badge count" style="background: rgba(168,85,247,0.2); color: #a855f7;">0</span>
+                    </div>
+                </div>
+                <!-- Vòng 5: Final Interview -->
+                <div class="kanban-column" id="col-final_interview">
+                    <div class="kanban-header" style="border-color: #f43f5e;">
+                        <h3 style="font-size: 1rem;">5. Final Interview</h3>
+                        <span class="badge count" style="background: rgba(244,63,94,0.2); color: #f43f5e;">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Dashboard -->
+            <h2 class="text-gradient mt-4 mb-3">Hiệu Quả Kênh Tuyển Dụng & Phân Tích Trường Đại Học</h2>
+            <div class="metrics-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-secondary);"><span style="font-size: 1.2rem; color: var(--primary);">📊</span> Tỉ lệ chuyển đổi theo Nguồn Tuyển Dụng</h3>
+                    <div id="source-chart" class="flex-col gap-2"></div>
+                </div>
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-secondary);"><span style="font-size: 1.2rem; color: var(--accent);">🎓</span> Ứng viên theo Trường Đại Học & Vòng Loại</h3>
+                    <div id="university-chart" class="flex-col gap-2"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Candidate Detail Modal -->
+    <div id="candidateModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="glass-card" style="width: 500px; max-width: 90%; background: var(--bg-base);">
+            <div class="flex justify-between items-center mb-3">
+                <h2 id="modal-name">Candidate Name</h2>
+                <button class="btn btn-outline" id="btn-close-modal" style="padding: 0.2rem 0.5rem;">✕</button>
+            </div>
+            <div style="color: var(--text-secondary); margin-bottom: 1rem;" id="modal-info"></div>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">AI Insight</h4>
+                <p id="modal-ai-summary" style="font-size: 0.9rem; line-height: 1.5;"></p>
+            </div>
+
+            <div id="modal-dna-scores" style="display: none; margin-bottom: 1rem;">
+                <h4>Gamification DNA</h4>
+                <div class="flex items-center gap-2 mt-2">
+                    <span style="width: 80px; font-size: 0.8rem;">Resilience:</span>
+                    <div class="progress-bar-container" style="flex:1; margin:0;"><div class="progress-bar" id="dna-r" style="background: var(--accent);"></div></div>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                    <span style="width: 80px; font-size: 0.8rem;">Learning:</span>
+                    <div class="progress-bar-container" style="flex:1; margin:0;"><div class="progress-bar" id="dna-l" style="background: #3b82f6;"></div></div>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                    <span style="width: 80px; font-size: 0.8rem;">Breakthrough:</span>
+                    <div class="progress-bar-container" style="flex:1; margin:0;"><div class="progress-bar" id="dna-b" style="background: var(--primary);"></div></div>
+                </div>
+            </div>
+
+            <div id="modal-idea" style="display: none; margin-bottom: 1rem; background: rgba(0,201,167,0.05); padding: 1rem; border-radius: 8px; border-left: 3px solid var(--accent);">
+                <h4 style="color: var(--accent); margin-bottom: 0.5rem;">💡 Ý Tưởng Cá Nhân</h4>
+                <p class="idea-text" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="flex gap-2 justify-end mt-4">
+                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" id="btn-reject">Loại (Reject)</button>
+                <button class="btn btn-primary" id="btn-advance">Duyệt qua vòng sau</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
